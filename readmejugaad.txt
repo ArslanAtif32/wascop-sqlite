@@ -15,7 +15,7 @@ if (!(Test-Path $chrome)) {
 }
 
 Start-Process -FilePath $chrome -ArgumentList @(
-    "--proxy-server=http://127.0.0.1:8080",
+    "--proxy-server=http://127.0.0.1:5000",
     "--user-data-dir=C:\WAScope-Chrome"
 )
 
@@ -30,3 +30,6 @@ step 4:
 
 to check leak parameters run  py -3.12 checkleakage.py --db "wascope.sqlite3" --host www.donateaprayer.org inside data folder
 
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="%TEMP%\chrome-wascope-all" --proxy-server="http://127.0.0.1:8080" --disable-quic
+
+mitmdump --listen-host 127.0.0.1 --listen-port 8080 -s .\Interception.py

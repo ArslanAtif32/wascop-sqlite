@@ -7,14 +7,17 @@ Values printed/exported: NONE (field names and metadata only)
 IMPORTANT: Category matches indicate field names in stored responses, not confirmed leaks.
 Request-side indicators, when enabled, are shown separately and are not leakage evidence.
 
-LOGIN CREDENTIALS (2 indicator row(s))
+LOGIN CREDENTIALS (6 indicator row(s))
 ------------------------------------------------------------------------
 [Captured response] www.donateaprayer.org | GET | www.donateaprayer.org/check-auth | field: user.email
 [Captured response] www.donateaprayer.org | GET | www.donateaprayer.org/check-auth | field: user.username
+[Captured response] www.donateaprayer.org | POST | www.donateaprayer.org/register | field: user.email
+[Captured response] www.donateaprayer.org | POST | www.donateaprayer.org/register | field: user.username
 
-PERSONAL INFORMATION (PII) (1 indicator row(s))
+PERSONAL INFORMATION (PII) (3 indicator row(s))
 ------------------------------------------------------------------------
 [Captured response] www.donateaprayer.org | GET | www.donateaprayer.org/check-auth | field: user.email
+[Captured response] www.donateaprayer.org | POST | www.donateaprayer.org/register | field: user.email
 
 FINANCIAL INFORMATION (0 indicator row(s))
 ------------------------------------------------------------------------

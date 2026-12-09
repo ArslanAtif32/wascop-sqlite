@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WAScope Simple Weighted Scoring Report</title><style>
+:root{
+  --bg:#f5f7fa;--panel:#ffffff;--text:#1d2733;--muted:#5b6b7c;--line:#dde3ea;
+  --accent:#2457d6;--accent-soft:#e8eefc;
+  --crit:#8e1b3a;--crit-bg:#fbe6ec;
+  --high:#c0392b;--high-bg:#fdecea;--med:#b9770e;--med-bg:#fff4e0;--low:#2e7d4f;--low-bg:#e6f4ea;
+  --chip:#eef1f5;--code:#f0f3f7;--shadow:0 1px 3px rgba(20,30,50,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f141a;--panel:#171e26;--text:#e6ebf1;--muted:#9aa8b8;--line:#2a3441;
+    --accent:#6f9bff;--accent-soft:#1c2a4a;
+    --crit:#ff8aa6;--crit-bg:#3d1826;
+    --high:#ff7b6b;--high-bg:#3a1d1b;--med:#f0b04a;--med-bg:#3a2d14;--low:#5fcf8b;--low-bg:#173326;
+    --chip:#222c38;--code:#1e2731;--shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+header.top{background:var(--panel);border-bottom:1px solid var(--line);padding:22px 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1{margin:0 0 4px;font-size:24px}
+h2{margin:0 0 14px;font-size:19px}
+h3{margin:0 0 8px;font-size:16px}
+.sub{color:var(--muted);font-size:13px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px}
+section{margin:28px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
+.banner{border-left:4px solid var(--med);background:var(--med-bg);padding:12px 16px;border-radius:6px;font-size:14px}
+.banner.warn{border-color:var(--high);background:var(--high-bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .n{font-size:28px;font-weight:700;line-height:1.1}
+.stat .l{color:var(--muted);font-size:13px;margin-top:2px}
+.dist{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:8px 0 6px;background:var(--chip)}
+.dist span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.dist .crit{background:var(--crit)}.dist .high{background:var(--high)}
+.dist .med{background:var(--med)}.dist .low{background:var(--low)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.cat{margin-bottom:16px}
+.cat-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.cat-head h3{margin:0}
+.right{margin-left:auto;color:var(--muted);font-size:13px}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:14px;margin:10px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;
+  padding:1px 9px;margin:2px 4px 2px 0;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--code);padding:1px 5px;border-radius:4px;word-break:break-all}
+.box{background:var(--code);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:14px}
+.box b{display:block;margin-bottom:2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bar{background:var(--chip);border-radius:999px;height:8px;overflow:hidden;min-width:70px}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.bar.crit span{background:var(--crit)}.bar.high span{background:var(--high)}
+.bar.med span{background:var(--med)}.bar.low span{background:var(--low)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.crit{background:var(--crit-bg);color:var(--crit)}
+.pill.high{background:var(--high-bg);color:var(--high)}
+.pill.med{background:var(--med-bg);color:var(--med)}
+.pill.low{background:var(--low-bg);color:var(--low)}
+.method{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:4px;
+  padding:0 6px;font-size:12px;font-weight:700;margin-right:4px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.controls input,.controls select,.controls button{padding:7px 10px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--text);font-size:14px}
+.controls input{min-width:240px}
+.count{color:var(--muted);font-size:13px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--code);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr.main{cursor:pointer}
+tr.main:hover{background:var(--accent-soft)}
+tr.main td:first-child::before{content:"\25B8";display:inline-block;margin-right:6px;color:var(--muted);transition:transform .15s}
+tr.main.open td:first-child::before{transform:rotate(90deg)}
+tr.detail{display:none}
+tr.detail td{background:var(--code);padding:14px 16px}
+.score{white-space:nowrap}
+.score .bar{margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin:8px 0 12px}
+table.mini th,table.mini td{padding:5px 8px;font-size:13px;background:transparent}
+table.mini td.num{text-align:right;white-space:nowrap}
+table.mini tfoot td{font-weight:700;border-bottom:none}
+ul.notes{margin:8px 0 0;padding-left:20px}
+ul.notes li{margin:5px 0}
+footer{color:var(--muted);font-size:12.5px;padding:10px 0 40px}
+@media (max-width:700px){.kv{grid-template-columns:1fr}.right{margin-left:0}}
+@media print{
+  body{background:#fff;color:#000}.controls{display:none}
+  tr.detail{display:table-row}.panel,.stat{box-shadow:none}
+}
+</style></head><body><header class="top"><div class="wrap"><h1>WAScope Simple Weighted Scoring Report</h1><div class="sub">generated 2026-12-09 09:57 &middot; input: <code>wascope_leak_classification.csv</code> &middot; host filter: <code>all hosts</code></div><nav class="toc"><a href="#summary">Summary</a><a href="#categories">By category</a><a href="#findings">Ranked findings</a><a href="#access">Access-control review</a><a href="#method">Scoring method</a><a href="#notes">Interpretation</a></nav></div></header><main class="wrap"><section id="summary"><h2>Summary</h2><div class="banner">Every item is a <b>candidate indicator</b> based on field names, not a confirmed vulnerability. Verify each one against the real (redacted) response before reporting or fixing.</div><br><div class="cards"><div class="stat"><div class="n">2</div><div class="l">Ranked findings</div></div><div class="stat"><div class="n">1</div><div class="l">Hosts</div></div><div class="stat"><div class="n">2</div><div class="l">Unique endpoints</div></div><div class="stat"><div class="n">0</div><div class="l">Access-control groups</div></div></div><div class="panel" style="margin-top:14px"><h3>Findings by priority band</h3><div class="dist"><span class="high" style="width:0.00%"></span><span class="med" style="width:100.00%">2</span><span class="low" style="width:0.00%"></span></div><div class="legend"><span><span class="pill high">High</span> 0</span><span><span class="pill med">Medium</span> 2</span><span><span class="pill low">Low</span> 0</span></div></div></section><section id="categories"><h2>Findings by category</h2><div class="panel cat"><div class="cat-head"><h3>Login and authentication data</h3><span class="pill med">top: Medium &middot; 73.0</span><span class="right">2 finding(s)</span></div><dl class="kv"><dt>Fields observed</dt><dd><span class="chip">user.email</span><span class="chip">user.username</span></dd><dt>Scope</dt><dd>2 endpoint(s) across 1 host(s)</dd><dt>Response evidence</dt><dd>captured rows: <b>4</b> &middot; replay rows: <b>0</b></dd></dl><div class="box"><b>Issue</b>Login / authentication response contains credential-like field names</div><div class="box"><b>Recommended fix</b>Review the actual response. Do not return passwords, password hashes, client secrets, session secrets or reusable authentication tokens. Revoke or rotate any confirmed exposed tokens, enforce server-side authorization, and use Secure, HttpOnly and an appropriate SameSite policy for session cookies.</div><div class="box"><b>How to verify</b>Inspect the redacted response, check token scope and expiry, and test with separate authorized test accounts. Confirm that only the requesting user&#x27;s permitted data is returned.</div><details><summary>Affected endpoints (2)</summary><div><code>GET www.donateaprayer.org/check-auth</code></div><div><code>POST www.donateaprayer.org/register</code></div></details></div></section><section id="findings"><h2>Ranked findings</h2><div class="panel"><div class="controls"><input id="q" type="search" placeholder="Filter by host, endpoint, field..."><select id="cat"><option value="">All categories</option><option value="Login and authentication data">Login and authentication data</option></select><select id="lbl"><option value="">All bands</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select><button id="expand" type="button">Expand all</button><span class="count" id="cnt"></span></div><div class="sub" style="margin-bottom:8px">Click a row for the score breakdown, criterion ratings, fix and verification steps.</div><div class="scroll"><table id="rank"><thead><tr><th>#</th><th>Score</th><th>Category</th><th>Host</th><th>Endpoint</th><th>Fields to review</th><th>Evidence</th></tr></thead><tbody><tr class="main" data-cat="Login and authentication data" data-label="Medium" data-text="www.donateaprayer.org get www.donateaprayer.org/check-auth login and authentication data user.username user.email"><td>1</td><td class="score"><b>73.0</b> <span class="pill med">Medium</span><div class="bar med"><span style="width:73.0%"></span></div></td><td>Login and authentication data</td><td>www.donateaprayer.org</td><td><span class="method">GET</span><code>www.donateaprayer.org/check-auth</code></td><td><span class="chip">user.email</span><span class="chip">user.username</span></td><td>captured 2<br>replay 0</td></tr><tr class="detail"><td colspan="7"><div class="two"><div><h3>Weighted contributions</h3><table class="mini"><thead><tr><th>Criterion</th><th>Rating</th><th>Weight</th><th>Points</th></tr></thead><tbody><tr><td>Data sensitivity</td><td class="num">5.00 / 5</td><td class="num">&times; 30%</td><td class="num">30.0 / 30</td></tr><tr><td>Evidence strength</td><td class="num">3.00 / 5</td><td class="num">&times; 25%</td><td class="num">15.0 / 25</td></tr><tr><td>Repeatability of indicators</td><td class="num">2.00 / 5</td><td class="num">&times; 15%</td><td class="num">6.0 / 15</td></tr><tr><td>Endpoint exposure proxy</td><td class="num">4.00 / 5</td><td class="num">&times; 10%</td><td class="num">8.0 / 10</td></tr><tr><td>Distinct sensitive fields</td><td class="num">2.00 / 5</td><td class="num">&times; 10%</td><td class="num">4.0 / 10</td></tr><tr><td>Asset criticality proxy</td><td class="num">5.00 / 5</td><td class="num">&times; 10%</td><td class="num">10.0 / 10</td></tr></tbody><tfoot><tr><td colspan="3">Total</td><td class="num">73.00</td></tr></tfoot></table></div><div><h3>Criterion ratings (1&ndash;5)</h3><table class="mini"><tbody><tr><td>Data sensitivity</td><td class="num">5.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:100.0%"></span></div></td></tr><tr><td>Evidence strength</td><td class="num">3.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:60.0%"></span></div></td></tr><tr><td>Repeatability of indicators</td><td class="num">2.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:40.0%"></span></div></td></tr><tr><td>Endpoint exposure proxy</td><td class="num">4.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:80.0%"></span></div></td></tr><tr><td>Distinct sensitive fields</td><td class="num">2.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:40.0%"></span></div></td></tr><tr><td>Asset criticality proxy</td><td class="num">5.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:100.0%"></span></div></td></tr></tbody></table></div></div><div class="box"><b>Recommended fix</b>Review the actual response. Do not return passwords, password hashes, client secrets, session secrets or reusable authentication tokens. Revoke or rotate any confirmed exposed tokens, enforce server-side authorization, and use Secure, HttpOnly and an appropriate SameSite policy for session cookies.</div><div class="box"><b>How to verify</b>Inspect the redacted response, check token scope and expiry, and test with separate authorized test accounts. Confirm that only the requesting user&#x27;s permitted data is returned.</div><div class="sub">Evidence sources: Captured response &middot; response match count sum: 18 &middot; request rows (review only): 0<br>Candidate field-name indicator only; verify actual response values and authorization before claiming a vulnerability.</div></td></tr><tr class="main" data-cat="Login and authentication data" data-label="Medium" data-text="www.donateaprayer.org post www.donateaprayer.org/register login and authentication data user.username user.email"><td>2</td><td class="score"><b>68.0</b> <span class="pill med">Medium</span><div class="bar med"><span style="width:68.0%"></span></div></td><td>Login and authentication data</td><td>www.donateaprayer.org</td><td><span class="method">POST</span><code>www.donateaprayer.org/register</code></td><td><span class="chip">user.email</span><span class="chip">user.username</span></td><td>captured 2<br>replay 0</td></tr><tr class="detail"><td colspan="7"><div class="two"><div><h3>Weighted contributions</h3><table class="mini"><thead><tr><th>Criterion</th><th>Rating</th><th>Weight</th><th>Points</th></tr></thead><tbody><tr><td>Data sensitivity</td><td class="num">5.00 / 5</td><td class="num">&times; 30%</td><td class="num">30.0 / 30</td></tr><tr><td>Evidence strength</td><td class="num">3.00 / 5</td><td class="num">&times; 25%</td><td class="num">15.0 / 25</td></tr><tr><td>Repeatability of indicators</td><td class="num">2.00 / 5</td><td class="num">&times; 15%</td><td class="num">6.0 / 15</td></tr><tr><td>Endpoint exposure proxy</td><td class="num">4.00 / 5</td><td class="num">&times; 10%</td><td class="num">8.0 / 10</td></tr><tr><td>Distinct sensitive fields</td><td class="num">2.00 / 5</td><td class="num">&times; 10%</td><td class="num">4.0 / 10</td></tr><tr><td>Asset criticality proxy</td><td class="num">2.50 / 5</td><td class="num">&times; 10%</td><td class="num">5.0 / 10</td></tr></tbody><tfoot><tr><td colspan="3">Total</td><td class="num">68.00</td></tr></tfoot></table></div><div><h3>Criterion ratings (1&ndash;5)</h3><table class="mini"><tbody><tr><td>Data sensitivity</td><td class="num">5.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:100.0%"></span></div></td></tr><tr><td>Evidence strength</td><td class="num">3.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:60.0%"></span></div></td></tr><tr><td>Repeatability of indicators</td><td class="num">2.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:40.0%"></span></div></td></tr><tr><td>Endpoint exposure proxy</td><td class="num">4.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:80.0%"></span></div></td></tr><tr><td>Distinct sensitive fields</td><td class="num">2.00 / 5</td><td style="width:38%"><div class="bar "><span style="width:40.0%"></span></div></td></tr><tr><td>Asset criticality proxy</td><td class="num">2.50 / 5</td><td style="width:38%"><div class="bar "><span style="width:50.0%"></span></div></td></tr></tbody></table></div></div><div class="box"><b>Recommended fix</b>Review the actual response. Do not return passwords, password hashes, client secrets, session secrets or reusable authentication tokens. Revoke or rotate any confirmed exposed tokens, enforce server-side authorization, and use Secure, HttpOnly and an appropriate SameSite policy for session cookies.</div><div class="box"><b>How to verify</b>Inspect the redacted response, check token scope and expiry, and test with separate authorized test accounts. Confirm that only the requesting user&#x27;s permitted data is returned.</div><div class="sub">Evidence sources: Captured response &middot; response match count sum: 18 &middot; request rows (review only): 0<br>Candidate field-name indicator only; verify actual response values and authorization before claiming a vulnerability.</div></td></tr></tbody></table></div></div></section><section id="access"><h2>Access-control review (identifiers)</h2><div class="panel"><div class="sub" style="margin-bottom:10px">Identifier fields such as <code>user_id</code> or <code>account_id</code> are listed for manual object-level authorization testing. They are not scored and are not proof of broken access control.</div><p>No identifier indicators found in this dataset.</p></div></section><section id="method"><h2>Scoring method</h2><div class="panel"><p>Direct fixed-weight sum. No AHP pairwise matrix and no TOPSIS distance calculation. Each criterion is rated 1&ndash;5; the weighted sum is divided by 5 and multiplied by 100.</p><table><thead><tr><th>Criterion</th><th>Weight</th><th></th></tr></thead><tbody><tr><td>Data sensitivity</td><td>30%</td><td style="width:40%"><div class="bar "><span style="width:100.0%"></span></div></td></tr><tr><td>Evidence strength</td><td>25%</td><td style="width:40%"><div class="bar "><span style="width:83.3%"></span></div></td></tr><tr><td>Repeatability of indicators</td><td>15%</td><td style="width:40%"><div class="bar "><span style="width:50.0%"></span></div></td></tr><tr><td>Endpoint exposure proxy</td><td>10%</td><td style="width:40%"><div class="bar "><span style="width:33.3%"></span></div></td></tr><tr><td>Distinct sensitive fields</td><td>10%</td><td style="width:40%"><div class="bar "><span style="width:33.3%"></span></div></td></tr><tr><td>Asset criticality proxy</td><td>10%</td><td style="width:40%"><div class="bar "><span style="width:33.3%"></span></div></td></tr></tbody></table><p>Bands: <span class="pill high">High &ge; 80</span> <span class="pill med">Medium &ge; 60</span> <span class="pill low">Low &lt; 60</span></p></div></section><section id="notes"><h2>Important interpretation</h2><div class="panel"><ul class="notes"><li>These results rank candidate indicators, not confirmed vulnerabilities. A field name alone does not prove disclosure.</li><li>Request-side parameters are excluded by default because a request containing a value does not prove the API returned it.</li><li>Email is classified as login/authentication data only when the endpoint path indicates login/authentication; otherwise it is PII.</li><li>Account/resource identifiers are kept separate for manual object-level authorization testing.</li><li>Scores are heuristic and dataset-dependent. They are not exploit probabilities, CVSS scores, or empirical validation.</li><li>Review redacted response values and test only systems you are authorized to assess.</li></ul></div></section><footer>Generated on 2026-12-09 09:57. No network access was used; values are derived from field names only.</footer></main><script>
+(function(){
+  var q=document.getElementById('q'), cat=document.getElementById('cat'), lbl=document.getElementById('lbl'),
+      cnt=document.getElementById('cnt'),
+      rows=Array.prototype.slice.call(document.querySelectorAll('#rank tbody tr.main'));
+  function apply(){
+    var t=q.value.toLowerCase().trim(), c=cat.value, l=lbl.value, shown=0;
+    rows.forEach(function(r){
+      var ok=(!c||r.getAttribute('data-cat')===c)&&(!l||r.getAttribute('data-label')===l)&&
+             (!t||r.getAttribute('data-text').indexOf(t)>-1);
+      var d=r.nextElementSibling;
+      r.style.display=ok?'':'none';
+      if(!ok){d.style.display='none';r.classList.remove('open');}
+      else if(r.classList.contains('open')){d.style.display='table-row';}
+      if(ok)shown++;
+    });
+    cnt.textContent=shown+' of '+rows.length+' findings shown';
+  }
+  rows.forEach(function(r){
+    r.addEventListener('click',function(){
+      var d=r.nextElementSibling, open=r.classList.toggle('open');
+      d.style.display=open?'table-row':'none';
+    });
+  });
+  q.addEventListener('input',apply);
+  cat.addEventListener('change',apply);
+  lbl.addEventListener('change',apply);
+  var ex=document.getElementById('expand');
+  if(ex){ex.addEventListener('click',function(){
+    var any=rows.some(function(r){return r.style.display!=='none'&&!r.classList.contains('open');});
+    rows.forEach(function(r){
+      if(r.style.display==='none')return;
+      var d=r.nextElementSibling;
+      if(any){r.classList.add('open');d.style.display='table-row';}
+      else{r.classList.remove('open');d.style.display='none';}
+    });
+    ex.textContent=any?'Collapse all':'Expand all';
+  });}
+  apply();
+})();
+</script></body></html>

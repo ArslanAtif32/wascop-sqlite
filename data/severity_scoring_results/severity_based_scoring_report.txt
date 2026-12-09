@@ -1,0 +1,38 @@
+WAScope Severity-Based Scoring Report
+========================================================================================
+Generated: 2026-12-09 09:56:06
+Input CSV: C:\Users\ALI PC\Desktop\wascop-sqlite\data\wascope_classification_output\wascope_leak_classification.csv
+Host filter: ALL HOSTS
+Ranked endpoint/category groups: 2
+Separate access-control review groups: 0
+Evidence basis: response-side field-name indicators only by default.
+
+RANKED FINDINGS
+----------------------------------------------------------------------------------------
+  1.  84.25/100 [High] Login and authentication data | www.donateaprayer.org | GET www.donateaprayer.org/check-auth
+     Fields: user.email, user.username | captured=2 | replay=0
+  2.  81.12/100 [High] Login and authentication data | www.donateaprayer.org | POST www.donateaprayer.org/register
+     Fields: user.email, user.username | captured=2 | replay=0
+
+SCORING METHOD
+----------------------------------------------------------------------------------------
+Custom analyst-defined severity rubric (0-100), not CVSS:
+  Category base: Login/authentication=60; Financial=48; PII=36.
+  Evidence: replay evidence +12; captured-only evidence +6; no response rows +0.
+  Repeatability: up to +8; public-host exposure proxy +10; asset criticality up to +5.
+  Distinct sensitive fields: up to +5. Total is capped at 100.
+  Bands: Critical >=85; High >=70; Medium >=50; Low <50.
+
+IMPORTANT INTERPRETATION
+----------------------------------------------------------------------------------------
+These results rank candidate indicators, not confirmed vulnerabilities. A field name alone does not prove disclosure.
+Request-side parameters are excluded by default because a request containing a value does not prove the API returned it.
+Email is classified as login/authentication data only when the endpoint path indicates login/authentication; otherwise it is PII.
+Account/resource identifiers are kept in access_control_review.csv for manual object-level authorization testing.
+Scores are heuristic and dataset-dependent. They are not exploit probabilities, CVSS scores, or empirical validation.
+Review redacted response values and test only systems you are authorized to assess.
+
+Output folder: C:\Users\ALI PC\Desktop\wascop-sqlite\data\severity_scoring_results
+Ranking CSV: severity_based_endpoint_ranking.csv
+Access-control CSV: access_control_review.csv
+Text report: severity_based_scoring_report.txt

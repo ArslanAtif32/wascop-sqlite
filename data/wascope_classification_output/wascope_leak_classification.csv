@@ -2,3 +2,9 @@
 www.donateaprayer.org,GET,www.donateaprayer.org/check-auth,Captured response,Login credentials,user.email,3,Response field-name indicator; manually verify the returned value and access context.
 www.donateaprayer.org,GET,www.donateaprayer.org/check-auth,Captured response,Personal information (PII),user.email,3,Response field-name indicator; manually verify the returned value and access context.
 www.donateaprayer.org,GET,www.donateaprayer.org/check-auth,Captured response,Login credentials,user.username,3,Response field-name indicator; manually verify the returned value and access context.
+www.donateaprayer.org,POST,www.donateaprayer.org/register,Captured response,Login credentials,user.email,6,Response field-name indicator; manually verify the returned value and access context.
+www.donateaprayer.org,POST,www.donateaprayer.org/register,Captured response,Personal information (PII),user.email,6,Response field-name indicator; manually verify the returned value and access context.
+www.donateaprayer.org,POST,www.donateaprayer.org/register,Captured response,Login credentials,user.username,6,Response field-name indicator; manually verify the returned value and access context.
+www.donateaprayer.org,GET,www.donateaprayer.org/check-auth,Captured response,Login credentials,user.email,3,Response field-name indicator; manually verify the returned value and access context.
+www.donateaprayer.org,GET,www.donateaprayer.org/check-auth,Captured response,Personal information (PII),user.email,3,Response field-name indicator; manually verify the returned value and access context.
+www.donateaprayer.org,GET,www.donateaprayer.org/check-auth,Captured response,Login credentials,user.username,3,Response field-name indicator; manually verify the returned value and access context.
